@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Своя игра</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(#000428,#004e92);
+    min-height:100vh;
+    padding:20px;
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#ff3c3c;
+}
+
+.board{
+    display:grid;
+    grid-template-columns: 250px repeat(5,1fr);
+    gap:2px;
+    background:#000;
+}
+
+.cell{
+    background:#0b1db8;
+    min-height:90px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:10px;
+}
+
+.category{
+    font-weight:bold;
+    font-size:22px;
+}
+
+.question{
+    color:#ffb347;
+    font-size:36px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.question:hover{
+    background:#152cff;
+}
+
+.used{
+    background:#555 !important;
+    color:#999;
+    cursor:not-allowed;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:#071c8d;
+    width:90%;
+    max-width:800px;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.modal-content h2{
+    margin-bottom:20px;
+}
+
+.modal-content p{
+    font-size:28px;
+    line-height:1.5;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 25px;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<h1>Своя игра</h1>
+
+<div class="board" id="board"></div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalQuestion"></p>
+        <button onclick="closeQuestion()">Закрыть</button>
+    </div>
+</div>
+
+<script>
+
+const data = [
+{
+category:"Игры",
+questions:{
+100:"Какая компания создала Minecraft?",
+200:"Как зовут главного героя GTA San Andreas?",
+300:"В какой игре есть криперы?",
+400:"Какая игра вышла раньше: GTA V или Minecraft?",
+500:"Назови 5 игр Rockstar."
+}
+},
+{
+category:"Мультфильмы",
+questions:{
+100:"Кто главный герой Шрека?",
+200:"Как зовут панду из Кунг-фу Панда?",
+300:"Сколько частей Мадагаскара?",
+400:"В каком мультфильме есть Молния Маккуин?",
+500:"Назови 5 мультфильмов DreamWorks."
+}
+},
+{
+category:"География",
+questions:{
+100:"Столица Франции?",
+200:"Самая длинная река мира?",
+300:"Самая большая страна мира?",
+400:"Сколько океанов на Земле?",
+500:"Назови все материки."
+}
+},
+{
+category:"Музыка",
+questions:{
+100:"Сколько нот в классической гамме?",
+200:"Какой инструмент имеет 88 клавиш?",
+300:"Кто исполняет Billie Jean?",
+400:"Какая группа создала Bohemian Rhapsody?",
+500:"Назови 5 музыкальных жанров."
+}
+},
+{
+category:"Разное",
+questions:{
+100:"Сколько дней в високосном году?",
+200:"Сколько планет в Солнечной системе?",
+300:"Какая самая высокая гора мира?",
+400:"Назови три страны Северной Америки.",
+500:"Назови 10 стран Европы."
+}
+}
+];
+
+const board = document.getElementById("board");
+
+data.forEach(cat=>{
+    const category = document.createElement("div");
+    category.className = "cell category";
+    category.textContent = cat.category;
+    board.appendChild(category);
+
+    [100,200,300,400,500].forEach(points=>{
+        const btn = document.createElement("div");
+        btn.className = "cell question";
+        btn.textContent = points;
+
+        btn.onclick = () => {
+            if(btn.classList.contains("used")) return;
+
+            document.getElementById("modalTitle").textContent =
+                `${cat.category} - ${points}`;
+
+            document.getElementById("modalQuestion").textContent =
+                cat.questions[points];
+
+            document.getElementById("modal").style.display = "flex";
+
+            btn.classList.add("used");
+        };
+
+        board.appendChild(btn);
+    });
+});
+
+function closeQuestion(){
+    document.getElementById("modal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
